@@ -30,7 +30,12 @@
           "backgroundColor": "#FFFFFF",
           "image": "./assets/images/splashscreen.jpg",
           "imageWidth": 300,
-          "resizeMode": "contain"
+          "resizeMode": "contain",
+          "android": {
+            "image": "./assets/images/android-icon-foreground.png",
+            "backgroundColor": "#7A0102",
+            "imageWidth": 200
+          }
         }
       ],
       "expo-image",
