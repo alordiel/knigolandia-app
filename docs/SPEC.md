@@ -43,7 +43,7 @@ All `app/v1` requests send `X-Knigolandia-Key` (from `EXPO_PUBLIC_KNIGOLANDIA_KE
 |---|---|
 | id | post ID |
 | title | book title |
-| heading | review headline (post title) |
+| heading | review headline (post title) — the book's display title everywhere in the UI (cards, related rows, library) |
 | author_id / translator_id | author / translator IDs (post meta) |
 | publisher_id | publisher ID (custom term) |
 | genre_id | genre IDs (custom term) |
@@ -130,7 +130,7 @@ Footer: Настройки
 
 ## Home / lists
 - Tabs: Художествена / Нехудожествена. Genre chips filter.
-- Card: cover, headline, author, translator, star rating, genre, reading time, offline badge.
+- Card: cover, headline (used as the book title), author, translator, star rating, genre, reading time, offline badge.
 - Search: `toLocaleLowerCase('bg')` over title, headline, author, translator.
 - Publisher / genre screens: alphabetical list from lookup tables → filtered book list.
 

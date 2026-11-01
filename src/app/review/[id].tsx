@@ -93,6 +93,7 @@ export default function ReviewScreen() {
     books.map((b) => ({
       id: b.id,
       title: b.title,
+      heading: b.heading,
       author: names(catalog?.authors, b.author_id).join(', '),
       coverSrc: coverUrl(b, 'thumb'),
     }));

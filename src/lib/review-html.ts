@@ -19,7 +19,7 @@ export type ReviewMeta = {
   date?: string;
 };
 
-export type RelatedBook = { id: number; title: string; author: string; coverSrc: string | null };
+export type RelatedBook = { id: number; title: string; heading: string; author: string; coverSrc: string | null };
 
 /** Messages posted from the page to React Native. */
 export type ReviewMessage = { type: 'action'; action: ListAction } | { type: 'open'; id: number };
@@ -112,7 +112,7 @@ export function relatedHtml(sameAuthor: RelatedBook[], similar: RelatedBook[]) {
       : `<section class="related"><h2>${title}</h2><div class="row">${books
           .map(
             (b) =>
-              `<a href="#" data-book="${b.id}">${cover(b.id, b.title, b.coverSrc)}<div class="t">${escapeHtml(b.title)}</div><div class="a">${escapeHtml(b.author)}</div></a>`
+              `<a href="#" data-book="${b.id}">${cover(b.id, b.title, b.coverSrc)}<div class="t">${escapeHtml(b.heading)}</div><div class="a">${escapeHtml(b.author)}</div></a>`
           )
           .join('')}</div></section>`;
   return row('От същия автор', sameAuthor) + row('Подобни книги', similar);
@@ -270,7 +270,7 @@ h1 { font-family: var(--serif); font-size: 23px; line-height: 1.28; font-weight:
 .row a { flex-shrink: 0; width: 104px; display: flex; flex-direction: column; gap: 6px;
   text-decoration: none; color: var(--text); }
 .row .cover { font-size: 12px; padding: 8px; }
-.row .t { font-size: 13px; font-weight: 500; line-height: 1.3; }
+.row .t { font-size: 13px; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .row .a { font-size: 12px; color: var(--muted); }
 
 @media (min-width: 768px) {

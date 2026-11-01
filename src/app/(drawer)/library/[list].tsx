@@ -77,7 +77,7 @@ function LibraryList({ list }: { list: ListName }) {
   const confirmRemove = useCallback(
     (book: Book) => {
       Alert.alert(
-        book.title,
+        book.heading,
         list === 'readLater' ? 'Премахване от „За по-късно“ и изтриване от устройството?' : `Премахване от „${config.title}“?`,
         [
           { text: 'Отказ', style: 'cancel' },

@@ -39,7 +39,7 @@ export const CoverTile = memo(function CoverTile({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${book.title}, ${author}${offline ? ', офлайн' : ''}`}
+      accessibilityLabel={`${book.heading}, ${author}${offline ? ', офлайн' : ''}`}
       accessibilityHint={onLongPress ? 'Задръжте, за да премахнете от списъка' : undefined}
       onPress={() => onPress(book)}
       onLongPress={onLongPress && (() => onLongPress(book))}
