@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Книголандия",
-    "slug": "knigolandia-app",
+    "slug": "knigolandia",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -16,7 +16,8 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.alordiel.knigolandiaapp"
+      "package": "com.knigolandia.app",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "server",
@@ -39,11 +40,29 @@
         }
       ],
       "expo-image",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "color": "#7A0102",
+          "defaultChannel": "default"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "428417b8-138c-4e41-810c-19d71b43010b"
+      }
+    },
+    "owner": "alordiel"
   }
 }

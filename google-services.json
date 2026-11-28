@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "380256415174",
+    "project_id": "knigolandia-app-notifications",
+    "storage_bucket": "knigolandia-app-notifications.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:380256415174:android:f6f79b54651e647eb716c7",
+        "android_client_info": {
+          "package_name": "com.knigolandia.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAs7EqhjUfT_Ql8aq62XPRnq3TfTXdKPVU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
