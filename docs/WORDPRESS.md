@@ -241,7 +241,10 @@ the top (themes have no activation hook).
   separate request, after the status change.
 - Send asynchronously (schedule a single cron event), never inside the editor's save request.
 - Expo Push API: `POST https://exp.host/--/api/v2/push/send`, batches of **100** messages.
-  Message: `{ "to": token, "title": "Ново ревю", "body": <headline>, "data": { "id": <post id> }, "sound": "default" }`.
+  Message: `{ "to": token, "title": "Ново ревю", "body": <headline>, "data": { "id": <post id> }, "sound": "default",
+  "channelId": "default" }`.
+- Retry failed batches (network/HTTP error) and `MessageRateExceeded` tickets for those tokens only, with
+  backoff (5 min, 30 min, 2 h), then give up and log. The post stays marked as announced, so no duplicates.
   The app opens `data.id` in the Review screen.
 - Remove tokens that come back with `DeviceNotRegistered` (check both send tickets and receipts —
   `POST https://exp.host/--/api/v2/push/getReceipts` a few minutes later).
