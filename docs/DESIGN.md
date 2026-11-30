@@ -15,9 +15,9 @@ Main.dc.html (Home), Drawer.dc.html, Review.dc.html, Offline.dc.html, Library.dc
 | textMuted | #5E615F | meta, labels |
 | border | #C9C6BC | outline buttons |
 | divider | #ECEAE3 | separators, chips |
-| accent | #1F5C4A | primary buttons, active tab, links |
-| accentSoft | #E4EFEA | active drawer item / chip bg |
-| accentText | #17463A | text on accentSoft |
+| accent | #610D0D | primary buttons, active tab, links |
+| accentSoft | #F3E4E4 | active drawer item / chip bg |
+| accentText | #4D0A0A | text on accentSoft |
 | star | #C8871E | filled star |
 | starEmpty | #D9D4C7 | empty star |
 | danger | #9B2C2C | destructive action |
@@ -30,7 +30,7 @@ Main.dc.html (Home), Drawer.dc.html, Review.dc.html, Offline.dc.html, Library.dc
 | textMuted | #A9A7A0 |
 | quote | #C9C6BC |
 | divider | #4A4D4B |
-| link / accent | #8CCBB4 |
+| link / accent | #E39A9A |
 | star | #E3A43C |
 | starEmpty | #4A4D4B |
 | offlineBanner bg / text | #3A2E17 / #F2D9A6 |
