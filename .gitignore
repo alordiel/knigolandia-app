@@ -13,3 +13,6 @@ android
 ios
 # local env files (app key)
 .env*.local
+
+# macOS
+.DS_Store
