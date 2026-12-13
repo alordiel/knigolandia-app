@@ -25,7 +25,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { coverUrl, names, useCatalog, type Book } from '@/lib/catalog';
 import { SITE_URL } from '@/lib/config';
 import { goHome } from '@/lib/home';
-import { fetchPostIdBySlug } from '@/lib/review-api';
+import { fetchPostIdBySlug, resolveTermLink } from '@/lib/review-api';
 import {
   buildReviewHtml,
   relatedHtml,
@@ -239,7 +239,10 @@ export default function ReviewScreen() {
   );
 }
 
-/** Internal review links open in-app; everything else goes to the system browser. */
+/**
+ * Internal review links open the review in-app; author / translator / genre / publisher archive links
+ * open that book list. Everything else (or anything not in the catalogue) goes to the system browser.
+ */
 async function openLink(url: string) {
   if (!/^https?:/i.test(url)) {
     Linking.openURL(url).catch(() => {});
@@ -247,11 +250,19 @@ async function openLink(url: string) {
   }
   const parsed = new URL(url);
   if (parsed.hostname.replace(/^www\./, '') === new URL(SITE_URL).hostname) {
-    const slug = parsed.pathname.split('/').filter(Boolean).pop();
-    const postId = slug ? await fetchPostIdBySlug(slug).catch(() => null) : null;
-    if (postId && useCatalog.getState().byId.has(postId)) {
-      router.push({ pathname: '/review/[id]', params: { id: String(postId) } });
-      return;
+    const term = await resolveTermLink(parsed.pathname).catch(() => null);
+    if (term) {
+      if (useCatalog.getState().catalog?.[term.kind][term.id]) {
+        router.push({ pathname: '/browse/[kind]/[id]', params: { kind: term.kind, id: String(term.id) } });
+        return;
+      }
+    } else {
+      const slug = parsed.pathname.split('/').filter(Boolean).pop();
+      const postId = slug ? await fetchPostIdBySlug(slug).catch(() => null) : null;
+      if (postId && useCatalog.getState().byId.has(postId)) {
+        router.push({ pathname: '/review/[id]', params: { id: String(postId) } });
+        return;
+      }
     }
   }
   WebBrowser.openBrowserAsync(url);

@@ -1,11 +1,16 @@
 import type { Book, Catalog, Lookup } from '@/lib/catalog';
 
-export type BrowseKind = 'publishers' | 'genres';
+export type BrowseKind = 'publishers' | 'genres' | 'authors' | 'translators';
 
-/** Drawer → Разглеждане: lookup table + how a book links to an entry. */
+/**
+ * Lookup table + how a book links to an entry. Publishers / genres are in the drawer (Разглеждане);
+ * authors / translators are reached from links inside reviews.
+ */
 export const BROWSE: Record<BrowseKind, { title: string; filter: string; ids: (b: Book) => (number | null)[] }> = {
   publishers: { title: 'Издателства', filter: 'Търсене на издателство', ids: (b) => [b.publisher_id] },
   genres: { title: 'Жанрове', filter: 'Търсене на жанр', ids: (b) => b.genre_id },
+  authors: { title: 'Автори', filter: 'Търсене на автор', ids: (b) => b.author_id },
+  translators: { title: 'Преводачи', filter: 'Търсене на преводач', ids: (b) => b.translator_id },
 };
 
 export const isBrowseKind = (kind: string): kind is BrowseKind => kind in BROWSE;
