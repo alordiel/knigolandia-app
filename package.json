@@ -51,7 +51,8 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "release": "node ./scripts/release.js"
+    "release": "node ./scripts/release.js",
+    "release:closed": "node ./scripts/release.js patch --submit"
   },
   "private": true
 }

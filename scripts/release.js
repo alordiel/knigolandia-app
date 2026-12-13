@@ -4,7 +4,8 @@
  *
  *   npm run release -- patch            1.0.0 → 1.0.1, then `eas build`
  *   npm run release -- minor|major|1.2.0
- *   npm run release -- patch --submit   also upload to Google Play (`--auto-submit`)
+ *   npm run release -- patch --submit   also upload to Google Play closed testing (`--auto-submit`)
+ *   npm run release:closed              same as `patch --submit`
  *   npm run release -- patch --no-build only bump, commit and tag
  *
  * versionCode is not touched here: EAS raises it on every production build
@@ -26,6 +27,13 @@ const fail = (msg) => {
 };
 const run = (cmd, cmdArgs, opts = {}) =>
   execFileSync(cmd, cmdArgs, { cwd: root, encoding: 'utf8', ...opts });
+
+// Google Play rejects a bundle whose versionCode was already uploaded. EAS raises it on every
+// production build only with these two settings, so refuse to build without them.
+const eas = JSON.parse(fs.readFileSync(path.join(root, 'eas.json'), 'utf8'));
+if (eas.cli?.appVersionSource !== 'remote' || eas.build?.production?.autoIncrement !== true) {
+  fail('eas.json must have cli.appVersionSource "remote" and build.production.autoIncrement true (versionCode bump).');
+}
 
 if (!bump) fail('usage: npm run release -- <patch|minor|major|x.y.z> [--submit] [--no-build]');
 if (run('git', ['status', '--porcelain']).trim()) fail('working tree is not clean — commit or stash first.');
